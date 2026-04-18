@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jvedu | LMS for Grades 3-10</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for child-friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#"><i class="fas fa-graduation-cap"></i> jv<span>edu</span></a>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="#" class="nav-link active" data-view="home">Home</a>
+                <a href="#" class="nav-link" data-view="lessons">My Lessons</a>
+                <a href="#" class="nav-link" data-view="quizzes">Quizzes</a>
+                <a href="#" class="nav-link" data-view="progress">Progress</a>
+            </div>
+            <div class="user-profile">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Student Profile" id="profile-img">
+                <span id="student-name">Student</span>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Welcome Section -->
+        <section class="welcome-banner">
+            <div class="welcome-text">
+                <h1>Hello, Little Explorer! 👋</h1>
+                <p>What would you like to learn today?</p>
+            </div>
+            <div class="grade-selector">
+                <label for="grade-select">Choose your Grade:</label>
+                <select id="grade-select">
+                    <option value="3">Grade 3</option>
+                    <option value="4">Grade 4</option>
+                    <option value="5">Grade 5</option>
+                    <option value="6">Grade 6</option>
+                    <option value="7">Grade 7</option>
+                    <option value="8">Grade 8</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Subjects Grid -->
+        <section class="subjects-section view-section" id="home-view">
+            <h2 class="section-title">Explore Subjects</h2>
+            <div class="subjects-grid" id="subjects-grid">
+                <!-- Subject cards will be loaded here -->
+            </div>
+        </section>
+
+        <!-- My Lessons View -->
+        <section class="view-section" id="lessons-view" style="display: none; padding: 0 5%;">
+            <h2 class="section-title">My Lessons</h2>
+            <div class="lessons-container" id="my-lessons-list">
+                <div class="empty-state">
+                    <i class="fas fa-book-open" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                    <p>You haven't started any lessons yet. Start exploring!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quizzes Landing View -->
+        <section class="view-section" id="quizzes-view" style="display: none; padding: 0 5%;">
+            <h2 class="section-title">Available Quizzes</h2>
+            <div class="subjects-grid" id="quizzes-grid">
+                <!-- Quiz cards will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Progress View -->
+        <section class="view-section" id="progress-view" style="display: none; padding: 0 5%;">
+            <h2 class="section-title">My Progress</h2>
+            <div class="progress-dashboard">
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="completed-lessons">0</h3>
+                        <p>Lessons Finished</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <h3 id="avg-quiz-score">0%</h3>
+                        <p>Average Score</p>
+                    </div>
+                </div>
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <ul id="activity-list">
+                        <li>No recent activity to show.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lesson View (Initially Hidden) -->
+        <section class="lesson-view" id="lesson-view" style="display: none;">
+            <button class="back-btn" id="back-to-subjects"><i class="fas fa-arrow-left"></i> Back to Subjects</button>
+            <div class="lesson-container">
+                <div class="lesson-sidebar" id="lesson-topics">
+                    <!-- Topics will be listed here -->
+                </div>
+                <div class="lesson-content" id="lesson-content-area">
+                    <!-- Lesson details, videos, and notes will be here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz View (Initially Hidden) -->
+        <section class="quiz-view" id="quiz-view" style="display: none;">
+            <div class="quiz-container">
+                <div id="quiz-header">
+                    <h2 id="quiz-title">Subject Quiz</h2>
+                    <div class="quiz-progress">
+                        Question <span id="current-q">1</span> of <span id="total-q">5</span>
+                    </div>
+                </div>
+                <div id="quiz-body">
+                    <!-- Quiz question and options here -->
+                </div>
+                <div id="quiz-footer">
+                    <button id="next-q-btn" class="primary-btn">Next Question</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Success/Progress -->
+    <div class="modal" id="feedback-modal">
+        <div class="modal-content">
+            <div id="modal-icon"></div>
+            <h2 id="modal-title">Well Done!</h2>
+            <p id="modal-message"></p>
+            <button class="primary-btn" id="close-modal">Awesome!</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">jv<span>edu</span></div>
+            <p>Empowering young minds for a brighter future.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 jvedu Learning. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
